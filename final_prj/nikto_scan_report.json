@@ -1,0 +1,35 @@
+[
+  {
+    "topic": "Software Version Obsolescence",
+    "finding_numbers": [
+      "600652",
+      "600595",
+      "600574",
+      "600050"
+    ],
+    "brief": "Multiple server-side components and dependencies are currently outdated.",
+    "detailed": "The server is running outdated versions of core infrastructure, including Python (3.9), OpenSSL (3.5.5), mod_wsgi (4.7.1), and Apache (2.4.62). Updating these is critical to patch known security vulnerabilities and ensure compatibility with modern frameworks. Please provide a roadmap for updating these components and confirm if any of these upgrades will require changes to our existing application code or configuration.",
+    "expansion_score": 2,
+    "score_reason": "Provides a comprehensive view of the technical debt and asks the maintainer for an actionable roadmap, which directly aids in decision-making."
+  },
+  {
+    "topic": "Security Header Configuration",
+    "finding_numbers": [
+      "013587"
+    ],
+    "brief": "Several recommended HTTP security headers are missing from the server configuration.",
+    "detailed": "The website is currently missing essential security headers, specifically x-content-type-options, permissions-policy, content-security-policy, referrer-policy, and strict-transport-security. Implementing these will significantly improve our protection against common browser-based attacks like XSS and clickjacking. Can you confirm the timeline for implementing these headers and identify if any site features might be negatively impacted by a strict CSP policy?",
+    "expansion_score": 2,
+    "score_reason": "Groups the findings logically and prompts the maintainer to consider the operational impact of security implementation, which is highly useful for planning."
+  },
+  {
+    "topic": "SSL/TLS Certificate Strategy",
+    "finding_numbers": [
+      "999992"
+    ],
+    "brief": "The server is currently using a wildcard certificate (*.eecs.tufts.edu).",
+    "detailed": "We are currently utilizing a wildcard certificate for *.eecs.tufts.edu. While convenient, this practice increases the scope of risk if the private key is compromised. Is this the standard security policy for our infrastructure, or should we consider moving to specific, single-domain certificates to improve our security posture?",
+    "expansion_score": 2,
+    "score_reason": "Translates a technical finding into a strategic question about security policy and risk management."
+  }
+]
